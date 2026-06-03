@@ -47,6 +47,8 @@ npm start
 
 > **Reverse proxy**: `server.js` incluye `app.set('trust proxy', 1)` pensado para despliegue detrás de Nginx u otro proxy inverso. Si el servidor escucha directamente en internet, elimina o ajusta esa línea.
 
+> **Rate limiter**: el endpoint `POST /api/submissions` permite 10 envíos por minuto por IP. En producción, si el público comparte una misma WiFi/NAT revisa este límite en `src/routes/api.routes.js` (`windowMs` y `max`).
+
 ---
 
 ## Endpoints
