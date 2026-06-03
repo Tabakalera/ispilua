@@ -5,3 +5,8 @@ data/*.sqlite-shm
 data/*.sqlite-wal
 data/*.db
 *.log
+
+# Raspberry local files
+.venv/
+raspberry/.venv/
+raspberry/.env
