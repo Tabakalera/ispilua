@@ -26,13 +26,13 @@
     <div id="form-panel">
       <h1 data-i18n="title">Ispilua</h1>
       <p class="subtitle" data-i18n="subtitle">
-        Rellena el formulario para activar la conexion Bluetooth con el espejo.
+        Rellena el formulario para activar la conexión Bluetooth con el espejo.
       </p>
 
       <form id="main-form" novalidate>
 
         <div class="form-group">
-          <label for="email" class="req" data-i18n="labelEmail">Correo electronico</label>
+          <label for="email" class="req" data-i18n="labelEmail">Correo electrónico</label>
           <input type="email" id="email" name="email" autocomplete="email"
                  placeholder="tu@correo.com" maxlength="254" />
           <div class="field-error" id="email-error"></div>
@@ -65,13 +65,13 @@
 
         <div class="form-row">
           <div class="form-group">
-            <label for="phone" data-i18n="labelPhone">Telefono</label>
+            <label for="phone" data-i18n="labelPhone">Teléfono</label>
             <input type="tel" id="phone" name="phone" autocomplete="tel"
                    data-i18n-placeholder="placeholderPhone"
                    placeholder="+34 600 000 000" maxlength="30" />
           </div>
           <div class="form-group">
-            <label for="postalCode" data-i18n="labelPostalCode">Codigo postal</label>
+            <label for="postalCode" data-i18n="labelPostalCode">Código postal</label>
             <input type="text" id="postalCode" name="postalCode" autocomplete="postal-code"
                    data-i18n-placeholder="placeholderPostalCode"
                    placeholder="01000" maxlength="20" />
@@ -79,10 +79,10 @@
         </div>
 
         <div class="form-group">
-          <label for="country" data-i18n="labelCountry">Pais</label>
+          <label for="country" data-i18n="labelCountry">País</label>
           <div class="select-wrap">
             <select id="country" name="country" autocomplete="country-name">
-              <option value="" data-i18n="placeholderCountry">Selecciona un pais</option>
+              <option value="" data-i18n="placeholderCountry">Selecciona un país</option>
             </select>
             <svg class="select-arrow" viewBox="0 0 12 8" fill="none" aria-hidden="true">
               <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5"
@@ -102,11 +102,11 @@
 
         <div class="form-group newsletter-toggle-group">
           <p class="newsletter-question" data-i18n="newsletterQuestion">
-            Quieres recibir nuestra newsletter?
+            ¿Quieres recibir nuestra newsletter?
           </p>
           <div class="toggle-row" role="group">
             <button type="button" class="toggle-btn" id="nl-yes">
-              <span data-i18n="yes">Si</span>
+              <span data-i18n="yes">Sí</span>
             </button>
             <button type="button" class="toggle-btn" id="nl-no">
               <span data-i18n="no">No</span>
@@ -132,7 +132,7 @@
           </div>
 
           <div class="form-group">
-            <p class="field-label" data-i18n="newsletterTopicsLabel">Tematicas de interes</p>
+            <p class="field-label" data-i18n="newsletterTopicsLabel">Temáticas de interés</p>
             <div class="checks-col">
               <label class="check-item">
                 <input type="checkbox" name="newsletterTopics" value="general" />
@@ -160,7 +160,7 @@
           <div class="checkbox-group">
             <input type="checkbox" id="privacy" name="privacyAccepted" />
             <label for="privacy" data-i18n-html="privacyLabel">
-              Acepto la <a href="#" target="_blank" rel="noopener">politica de privacidad</a>
+              Acepto la <a href="#" target="_blank" rel="noopener">política de privacidad</a>
               y el tratamiento de mis datos para esta actividad.
             </label>
           </div>
@@ -188,8 +188,8 @@
       </div>
       <p class="success-title" data-i18n="successTitle">Datos enviados correctamente</p>
       <p class="success-text" id="success-text" data-i18n-html="successText">
-        Ahora abre los ajustes de Bluetooth de tu movil y conectate a
-        <strong>Ispilua</strong>.<br />El espejo estara visible durante 60 segundos.
+        Ahora abre los ajustes de Bluetooth de tu móvil y conéctate a
+        <strong>Ispilua</strong>.<br />El espejo estará visible durante 60 segundos.
       </p>
       <div class="countdown-wrap">
         <div class="countdown-ring" aria-hidden="true">
@@ -202,7 +202,7 @@
         <span class="countdown-label" data-i18n="countdownLabel">segundos restantes</span>
       </div>
       <div class="expired-text" id="expired-text" data-i18n="expiredText">
-        La ventana de conexion ha finalizado.
+        La ventana de conexión ha finalizado.
       </div>
       <button class="btn btn-retry" id="retry-btn" style="display:none;">
         <span data-i18n="btnRetry">Volver a intentarlo</span>

@@ -4,13 +4,13 @@ Aplicación web para la instalación interactiva del Espejo Tabakalera.
 
 ## Requisitos
 
-- Node.js 18 o superior
+- **Node.js 22 o superior** (se usa la API SQLite experimental incorporada en Node, activada con `--experimental-sqlite`)
 - npm
 
 ## Instalación
 
 ```bash
-cd ispilua-web
+cd ispilua
 npm install
 ```
 
@@ -45,6 +45,8 @@ Abre `http://localhost:3000/` en el navegador.
 npm start
 ```
 
+> **Reverse proxy**: `server.js` incluye `app.set('trust proxy', 1)` pensado para despliegue detrás de Nginx u otro proxy inverso. Si el servidor escucha directamente en internet, elimina o ajusta esa línea.
+
 ---
 
 ## Endpoints
@@ -61,11 +63,22 @@ npm start
 ```json
 {
   "name": "Ana",
-  "age": 34,
+  "surname": "García",
+  "birthDate": "1990-05-20",
   "email": "ana@example.com",
-  "privacyAccepted": true
+  "privacyAccepted": true,
+  "phone": "+34 600 000 000",
+  "postalCode": "01001",
+  "country": "ES",
+  "city": "Vitoria-Gasteiz",
+  "newsletter": true,
+  "newsletterLangs": ["es"],
+  "newsletterTopics": ["general"]
 }
 ```
+
+Campos obligatorios: `name`, `surname`, `birthDate`, `email`, `privacyAccepted`.
+El resto son opcionales.
 
 Respuesta de éxito:
 
@@ -93,7 +106,7 @@ Respuesta de éxito:
 # 1. Enviar formulario
 curl -s -X POST http://localhost:3000/api/submissions \
   -H "Content-Type: application/json" \
-  -d '{"name":"Ana","age":34,"email":"ana@example.com","privacyAccepted":true}'
+  -d '{"name":"Ana","surname":"García","birthDate":"1990-05-20","email":"ana@example.com","privacyAccepted":true,"newsletter":false}'
 
 # 2. Consultar siguiente orden (sin API key → 401)
 curl -s http://localhost:3000/api/pi/next-command
@@ -112,7 +125,7 @@ curl -s -X POST http://localhost:3000/api/pi/command/1/complete \
 ## Estructura
 
 ```
-ispilua-web/
+ispilua/
   package.json
   .env.example
   .gitignore
