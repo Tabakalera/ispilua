@@ -8,6 +8,7 @@ const { initDb } = require('./db/init');
 const publicRoutes = require('./routes/public.routes');
 const apiRoutes = require('./routes/api.routes');
 const piRoutes = require('./routes/pi.routes');
+const integrationRoutes = require('./routes/integration.routes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -35,6 +36,7 @@ app.use(express.static(path.join(__dirname, '../public')));
 app.use('/', publicRoutes);
 app.use('/api', apiRoutes);
 app.use('/api/pi', piRoutes);
+app.use('/api/integrations', integrationRoutes);
 
 // Global error handler
 app.use(errorHandler);

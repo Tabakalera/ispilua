@@ -92,13 +92,57 @@ Respuesta de éxito:
 }
 ```
 
-### Privados (requieren cabecera `x-api-key`)
+### Privados — Raspberry Pi (requieren cabecera `x-api-key: $PI_API_KEY`)
 
 | Método | Ruta                          | Descripción                          |
 |--------|-------------------------------|--------------------------------------|
 | GET    | /api/pi/next-command          | Devuelve y reclama la siguiente orden|
 | POST   | /api/pi/command/:id/complete  | Marca una orden como completada      |
 | POST   | /api/pi/command/:id/error     | Marca una orden como error           |
+
+### Privados — Integración (requieren cabecera `x-api-key: $INTEGRATION_API_KEY`)
+
+| Método | Ruta                          | Descripción                          |
+|--------|-------------------------------|--------------------------------------|
+| GET    | /api/integrations/submissions | Lista registros del formulario       |
+
+**GET /api/integrations/submissions** — parámetros de query opcionales:
+
+| Parámetro  | Tipo   | Descripción                                              |
+|------------|--------|----------------------------------------------------------|
+| `after_id` | número | Devuelve sólo registros con `id` mayor que este valor    |
+| `limit`    | número | Máximo de registros por página (por defecto 100, máx 500)|
+| `from`     | ISO 8601 | Filtra registros con `created_at >= from`              |
+| `to`       | ISO 8601 | Filtra registros con `created_at <= to`                |
+
+Respuesta:
+
+```json
+{
+  "ok": true,
+  "items": [
+    {
+      "id": 1,
+      "name": "Ana",
+      "surname": "García",
+      "birth_date": "1990-05-20",
+      "email": "ana@example.com",
+      "phone": "+34 600 000 000",
+      "postal_code": "01001",
+      "country": "ES",
+      "city": "Vitoria-Gasteiz",
+      "newsletter": true,
+      "newsletter_langs": ["es"],
+      "newsletter_topics": ["general"],
+      "privacy_accepted": true,
+      "created_at": "2026-06-03T10:00:00.000Z"
+    }
+  ],
+  "next_after_id": 1
+}
+```
+
+`next_after_id` es el `id` del último elemento devuelto si hay más páginas, o `null` si se ha llegado al final. Úsalo como `after_id` en la siguiente llamada para paginar.
 
 ---
 
@@ -120,6 +164,21 @@ curl -s http://localhost:3000/api/pi/next-command \
 # 4. Marcar orden como completada (sustituye 1 por el id recibido)
 curl -s -X POST http://localhost:3000/api/pi/command/1/complete \
   -H "x-api-key: change_me_super_secret"
+
+# 5. Extraer todos los registros (primera página, 100 por defecto)
+curl -s http://localhost:3000/api/integrations/submissions \
+  -H "x-api-key: change_me_integration_secret"
+
+# 6. Paginación: registros con id > 50, de 200 en 200
+curl -s "http://localhost:3000/api/integrations/submissions?after_id=50&limit=200" \
+  -H "x-api-key: change_me_integration_secret"
+
+# 7. Filtrar por rango de fechas
+curl -s "http://localhost:3000/api/integrations/submissions?from=2026-06-01T00:00:00Z&to=2026-06-30T23:59:59Z" \
+  -H "x-api-key: change_me_integration_secret"
+
+# 8. Sin API key → 401
+curl -s http://localhost:3000/api/integrations/submissions
 ```
 
 ---
