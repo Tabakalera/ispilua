@@ -59,6 +59,78 @@ Salida cuando llega una orden (tras enviar el formulario web):
 Si algo falla durante la ejecución, el script llama automáticamente a
 `POST /api/pi/command/:id/error` con el mensaje de error.
 
+---
+
+## Prueba de emparejamiento Bluetooth (`bluetooth_pairing_test.py`)
+
+Script independiente que abre una ventana Bluetooth de 60 segundos y acepta
+automáticamente cualquier solicitud de pairing, sin necesidad de escribir "yes"
+en consola. Las conexiones activas no se interrumpen al cerrar la ventana.
+
+### Dependencias del sistema (solo Raspberry Pi OS)
+
+Este script usa D-Bus para comunicarse con BlueZ. Las librerías necesarias
+**no se pueden instalar con pip** — requieren paquetes del sistema:
+
+```bash
+sudo apt update
+sudo apt install python3-dbus python3-gi
+```
+
+`pip install -r requirements.txt` instala el resto (`requests`, `python-dotenv`).
+No añadas `dbus-python` al pip install en Raspberry Pi — fallará al compilar.
+
+### Ejecución
+
+El script necesita acceso al bus D-Bus del sistema (normalmente requiere `sudo`
+o pertenecer al grupo `bluetooth`):
+
+```bash
+sudo python3 bluetooth_pairing_test.py
+```
+
+### Salida esperada
+
+```
+[BT]    Adaptador encontrado: /org/bluez/hci0
+[AGENT] Agente registrado en /ispilua/agent (capacidad: DisplayYesNo)
+[BT]    Adaptador: powered=on  alias=ISPILUA  pairable=on  discoverable=on
+[BT]    Ventana Bluetooth abierta durante 60 segundos.
+[BT]    El dispositivo se anuncia como 'ISPILUA'. Conéctate desde tu móvil.
+
+[AGENT] RequestConfirmation: dispositivo=/org/bluez/hci0/dev_XX_XX... passkey=123456
+[AGENT] Confirmación aceptada automáticamente
+[AGENT] AuthorizeService: dispositivo=... uuid=0000110b-...
+[AGENT] Servicio autorizado automáticamente
+
+[BT]    Ventana Bluetooth cerrada (discoverable=off, pairable=off)
+[BT]    Las conexiones activas se mantienen. La música sigue sonando.
+[AGENT] Agente desregistrado.
+[BT]    Script finalizado.
+```
+
+### Flujo interno
+
+```
+script                            BlueZ (bluetoothd)         Móvil
+  │                                      │                     │
+  ├─ RegisterAgent(DisplayYesNo) ──────► │                     │
+  ├─ Adapter: discoverable=on ─────────► │                     │
+  │                                      │ ◄── scan ─────────── │
+  │                                      │ ◄── connect request ─ │
+  │ ◄── RequestConfirmation(passkey) ─── │                     │
+  ├─ return (acepta) ──────────────────► │                     │
+  │                                      │ ◄── AuthorizeService ─ │
+  │ ◄── AuthorizeService(uuid) ──────── │                     │
+  ├─ return (acepta) ──────────────────► │                     │
+  │                                      │ ──── conectado ──────► │
+  │  (60 segundos)                       │                     │
+  ├─ Adapter: discoverable=off ────────► │                     │
+  │  (conexión activa se mantiene)       │                     │
+```
+
+---
+
 ## Flujo
 
 ```

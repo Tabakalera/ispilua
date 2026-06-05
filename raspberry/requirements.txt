@@ -1,2 +1,6 @@
 requests>=2.31.0
 python-dotenv>=1.0.0
+
+# Para bluetooth_pairing_test.py — instalar con apt, NO con pip:
+# sudo apt install python3-dbus python3-gi
+# dbus-python y PyGObject requieren librerías del sistema que pip no puede instalar sola.
