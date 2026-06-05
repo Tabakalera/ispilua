@@ -33,9 +33,10 @@ ALIAS          = "ISPILUA"
 WINDOW_SECONDS = 60
 AGENT_PATH     = "/ispilua/agent"
 
-# DisplayYesNo: BlueZ muestra el passkey y llama a RequestConfirmation.
-# Nuestro agente lo acepta automáticamente en lugar de pedir "yes" al usuario.
-CAPABILITY = "DisplayYesNo"
+# NoInputNoOutput: activa el modelo SSP "Just Works".
+# BlueZ empareja sin passkey ni confirmación. RequestConfirmation no se llama.
+# El agente sigue siendo necesario para AuthorizeService (perfil A2DP/audio).
+CAPABILITY = "NoInputNoOutput"
 
 # ─── Agente BlueZ ─────────────────────────────────────────────────────────────
 

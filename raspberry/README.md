@@ -93,13 +93,11 @@ sudo python3 bluetooth_pairing_test.py
 
 ```
 [BT]    Adaptador encontrado: /org/bluez/hci0
-[AGENT] Agente registrado en /ispilua/agent (capacidad: DisplayYesNo)
+[AGENT] Agente registrado en /ispilua/agent (capacidad: NoInputNoOutput)
 [BT]    Adaptador: powered=on  alias=ISPILUA  pairable=on  discoverable=on
 [BT]    Ventana Bluetooth abierta durante 60 segundos.
 [BT]    El dispositivo se anuncia como 'ISPILUA'. Conéctate desde tu móvil.
 
-[AGENT] RequestConfirmation: dispositivo=/org/bluez/hci0/dev_XX_XX... passkey=123456
-[AGENT] Confirmación aceptada automáticamente
 [AGENT] AuthorizeService: dispositivo=... uuid=0000110b-...
 [AGENT] Servicio autorizado automáticamente
 
